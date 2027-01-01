@@ -4,34 +4,18 @@
   overflow: hidden;
   padding: 32px 42px;
   color: white;
-  background: linear-gradient(112deg, #2445ce, #355cff 54%, #2374ed);
+  background: radial-gradient(ellipse at 87% 2%, #2280fa 0%, transparent 50%),
+    linear-gradient(112deg, #203fc1, #2d50e6 52%, #183fbd);
   border-radius: 24px;
 }
-.waveHero:before {
-  content: "";
+.waveHero .surf {
   position: absolute;
-  inset: 0;
-  z-index: -3;
-  background-image:
-    linear-gradient(#e1edff21 1px, transparent 1px),
-    linear-gradient(90deg, #e1edff21 1px, transparent 1px);
-  background-size: 35px 35px;
-  mask-image: linear-gradient(97deg, transparent 15%, black 78%);
-}
-.waveHero .surf,
-.waveHero img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
+  inset: 0 0 0 auto;
+  width: 73%;
   height: 100%;
-  z-index: -2;
-  pointer-events: none;
-}
-.waveHero img {
-  inset: 0 1% auto auto;
-  width: 46%;
-  object-fit: contain;
   z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #0001 29%, black 54%);
 }
 .waveBody {
   width: 57%;
@@ -49,12 +33,6 @@
   font-size: 1rem;
   color: #eff5ff;
 }
-.waveControls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
 .waveControls button {
   color: #2345d0;
   background: #fff;
@@ -65,11 +43,6 @@
   transition:
     transform 0.15s,
     background 0.15s;
-}
-.waveControls button + button {
-  background: #ffffff14;
-  border: 1px solid #ffffff63;
-  color: white;
 }
 .waveControls button:hover:not(:disabled) {
   transform: translateY(-2px);
@@ -179,15 +152,8 @@
   .waveHero {
     padding: 26px 28px;
   }
-  .waveHero img {
-    width: 42%;
-    right: 0;
-  }
   .waveBody {
     width: 62%;
-  }
-  .waveControls {
-    gap: 8px;
   }
   .waveControls button {
     font-size: 0.85rem;
@@ -199,11 +165,12 @@
     padding: 23px;
     border-radius: 19px;
   }
-  .waveHero img {
-    width: 42%;
-    height: 145px;
-    right: -2%;
-    top: 0;
+  .waveHero .surf {
+    width: 78%;
+    height: 82%;
+    mask-image: linear-gradient(90deg, transparent 10%, #0001 47%, black 85%),
+      linear-gradient(0deg, transparent, black 28%);
+    mask-composite: intersect;
   }
   .waveBody {
     width: 100%;
@@ -240,11 +207,6 @@
   .waveHero {
     padding: 19px 16px;
   }
-  .waveHero img {
-    height: 128px;
-    width: 48%;
-    right: -6%;
-  }
   .waveBody > p {
     margin: 9px 0 16px;
     font-size: 0.82rem;
@@ -253,18 +215,11 @@
   .waveBody h1 {
     font-size: 1.9rem;
   }
-  .waveControls {
-    flex-wrap: nowrap;
-  }
   .waveControls button {
-    padding: 9px;
+    padding: 9px 16px;
     min-height: 42px;
-    font-size: 0.8rem;
+    font-size: 0.86rem;
     gap: 6px;
-    flex: 1;
-  }
-  .waveControls button + button {
-    flex: 1.15;
   }
   .waveControls button svg {
     width: 14px;
@@ -277,12 +232,6 @@
   }
 }
 @media (max-width: 370px) {
-  .waveControls button svg {
-    display: none;
-  }
-  .waveControls button {
-    padding: 7px 4px;
-  }
   .waveBody h1 {
     font-size: 1.65rem;
   }
