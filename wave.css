@@ -1,0 +1,295 @@
+.waveHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 32px 42px;
+  color: white;
+  background: linear-gradient(112deg, #2445ce, #355cff 54%, #2374ed);
+  border-radius: 24px;
+}
+.waveHero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image:
+    linear-gradient(#e1edff21 1px, transparent 1px),
+    linear-gradient(90deg, #e1edff21 1px, transparent 1px);
+  background-size: 35px 35px;
+  mask-image: linear-gradient(97deg, transparent 15%, black 78%);
+}
+.waveHero .surf,
+.waveHero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+.waveHero img {
+  inset: 0 1% auto auto;
+  width: 46%;
+  object-fit: contain;
+  z-index: -1;
+}
+.waveBody {
+  width: 57%;
+  max-width: 575px;
+}
+.waveBody h1 {
+  font-size: clamp(2.4rem, 4vw, 3.35rem);
+  line-height: 1.07;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+.waveBody > p {
+  margin: 10px 0 20px;
+  max-width: 530px;
+  font-size: 1rem;
+  color: #eff5ff;
+}
+.waveControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.waveControls button {
+  color: #2345d0;
+  background: #fff;
+  border-radius: 12px;
+  min-height: 46px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+.waveControls button + button {
+  background: #ffffff14;
+  border: 1px solid #ffffff63;
+  color: white;
+}
+.waveControls button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #f2f6ff;
+  color: #203fb5;
+}
+.waveHero .ratingMeter {
+  margin: 21px 0 0;
+  width: min(405px, 100%);
+}
+.waveHero .ratingMeter strong {
+  font-size: 0.92rem;
+}
+.waveHero .ratingMeter span {
+  font-size: 0.83rem;
+  color: #e3edff;
+}
+.waveHero .ratingMeter progress {
+  height: 5px;
+  margin-top: 8px;
+  color: #ffe264;
+  background: #ffffff42;
+}
+.waveStrip,
+.waveStrip strong,
+.taskTags div,
+.topicLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.waveStrip {
+  justify-content: space-between;
+  margin: -4px 38px 18px 0;
+  color: var(--blue);
+  font-size: 0.92rem;
+}
+.waveStrip button.soft {
+  padding: 9px 13px;
+  font-size: 0.85rem;
+}
+.taskTags {
+  margin: 0 0 18px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.taskTags summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.taskTags div {
+  margin-top: 9px;
+}
+.taskTags span,
+.topicLine button {
+  padding: 5px 10px;
+  background: #edf2ff;
+  border-radius: 9px;
+  color: #2d4bcc;
+  font-size: 0.82rem;
+}
+.topicLine {
+  margin: -12px 0 22px;
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+.topicLine button + button,
+.topicLine button:last-child:not(:first-child) {
+  margin-left: auto;
+  background: white;
+  border: 1px solid var(--line);
+}
+.options .topicSearch {
+  position: sticky;
+  top: -6px;
+  padding: 6px 5px 8px;
+  background: white;
+}
+.options .topicSearch input,
+.topicsPick input[type="search"] {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  width: 100%;
+  min-width: 0;
+  background: #f7f9ff;
+  font-size: 0.9rem;
+}
+.filters .options:has(.topicSearch) {
+  width: min(310px, 87vw);
+}
+.topicsPick input[type="search"] {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.card .subtopic,
+.inside .subtopic {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .waveHero {
+    padding: 26px 28px;
+  }
+  .waveHero img {
+    width: 42%;
+    right: 0;
+  }
+  .waveBody {
+    width: 62%;
+  }
+  .waveControls {
+    gap: 8px;
+  }
+  .waveControls button {
+    font-size: 0.85rem;
+    padding: 10px 13px;
+  }
+}
+@media (max-width: 690px) {
+  .waveHero {
+    padding: 23px;
+    border-radius: 19px;
+  }
+  .waveHero img {
+    width: 42%;
+    height: 145px;
+    right: -2%;
+    top: 0;
+  }
+  .waveBody {
+    width: 100%;
+  }
+  .waveBody h1 {
+    font-size: 2.1rem;
+  }
+  .waveBody > p {
+    width: 61%;
+    font-size: 0.87rem;
+    line-height: 1.45;
+    min-height: 54px;
+  }
+  .waveHero .ratingMeter {
+    margin-top: 17px;
+  }
+  .waveHero .ratingMeter > div {
+    gap: 5px;
+  }
+  .waveHero .ratingMeter span {
+    font-size: 0.78rem;
+  }
+  .waveStrip {
+    margin-right: 28px;
+    font-size: 0.85rem;
+  }
+  .filters .drop:nth-child(3) .options:has(.topicSearch) {
+    left: auto;
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+@media (max-width: 440px) {
+  .waveHero {
+    padding: 19px 16px;
+  }
+  .waveHero img {
+    height: 128px;
+    width: 48%;
+    right: -6%;
+  }
+  .waveBody > p {
+    margin: 9px 0 16px;
+    font-size: 0.82rem;
+    min-height: 58px;
+  }
+  .waveBody h1 {
+    font-size: 1.9rem;
+  }
+  .waveControls {
+    flex-wrap: nowrap;
+  }
+  .waveControls button {
+    padding: 9px;
+    min-height: 42px;
+    font-size: 0.8rem;
+    gap: 6px;
+    flex: 1;
+  }
+  .waveControls button + button {
+    flex: 1.15;
+  }
+  .waveControls button svg {
+    width: 14px;
+  }
+  .waveStrip button.soft {
+    padding: 7px;
+  }
+  .waveStrip {
+    margin-right: 33px;
+  }
+}
+@media (max-width: 370px) {
+  .waveControls button svg {
+    display: none;
+  }
+  .waveControls button {
+    padding: 7px 4px;
+  }
+  .waveBody h1 {
+    font-size: 1.65rem;
+  }
+}
+@media print {
+  .waveHero,
+  .topicLine {
+    display: none;
+  }
+}
