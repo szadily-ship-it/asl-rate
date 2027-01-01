@@ -1,0 +1,166 @@
+.sectionTabs .tabLens,
+.sectionTabs .tabGlyph {
+  display: none;
+}
+
+/* Keep the same four controls and keyboard order at every viewport size. */
+@media screen and (max-width: 760px),
+  screen and (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  :root {
+    --dock-height: 64px;
+    --dock-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    --dock-space: calc(var(--dock-height) + var(--dock-bottom) + 22px);
+    scroll-padding-bottom: var(--dock-space);
+  }
+  header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  header .bar {
+    padding-block: 12px;
+    height: auto;
+  }
+  header .bar, main.wrap {
+    max-width: calc(100% - 2 * max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)));
+  }
+  main.wrap {
+    padding-bottom: var(--dock-space);
+  }
+  .bar nav.sectionTabs {
+    --inset: 5px;
+    position: fixed;
+    bottom: var(--dock-bottom);
+    inset-inline: 0;
+    z-index: 20;
+    margin: 0 auto;
+    border-radius: 100px;
+    width: min(352px, calc(100% - 36px));
+    height: var(--dock-height);
+    padding: var(--inset);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 100%;
+    gap: 0;
+    touch-action: pan-y pinch-zoom;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    background: #f9fbff;
+    box-shadow:
+      0 10px 32px rgb(19 34 61 / 14%),
+      0 2px 6px rgb(19 34 61 / 8%),
+      0 0 0 .5px rgb(48 56 70 / 11%),
+      inset 0 1.5px 1px #fff,
+      inset 0 -1px 2px #ffffffdf;
+  }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .bar nav.sectionTabs {
+      background:
+        linear-gradient(115deg, #ffffff6b, #ffffff14 42%, #f6f9ff42 85%, #ffffff73),
+        rgb(248 250 254 / 55%);
+      -webkit-backdrop-filter: saturate(185%) blur(17px);
+      backdrop-filter: saturate(185%) blur(17px);
+    }
+  }
+  .bar nav.sectionTabs::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      inset 1px 0 1px #fff9,
+      inset -1px 0 1px #fff9,
+      inset 0 -2px 3px #2940670c;
+  }
+  .sectionTabs .tabLens {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    inset-block: var(--inset);
+    left: var(--inset);
+    width: calc((100% - 2 * var(--inset)) / 4);
+    transition: transform 410ms cubic-bezier(.22, 1.31, .33, 1);
+  }
+  .sectionTabs .tabLens::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 80px;
+    background: rgb(40 56 86 / 9%);
+    box-shadow: inset 0 .5px 1px #2334590b;
+    transition: transform 320ms cubic-bezier(.2, 1.5, .4, 1), background 190ms, box-shadow 210ms;
+  }
+  .sectionTabs[data-held] .tabLens::before {
+    transform: scale(1.09, 1.20);
+    background: linear-gradient(150deg, #ffffffb8, #e6effc5e 55%, #ffffff94);
+    box-shadow:
+      0 5px 15px #1f38632b, 0 0 0 .5px #36588b1c,
+      inset 1px 1.5px 1.5px white, inset -1px -1.5px 2px #fff,
+      inset 0 -4px 7px #446ca329;
+  }
+  .sectionTabs[data-dragging] .tabLens {
+    transition: none;
+  }
+  .bar nav.sectionTabs button {
+    z-index: 1;
+    color: #20232c;
+    min-width: 0;
+    min-height: 44px;
+    border-radius: 60px;
+    transition: color 140ms;
+  }
+  .bar nav.sectionTabs button::after,
+  .bar nav.sectionTabs button > svg,
+  .sectionTabs .tabLabel {
+    display: none;
+  }
+  .bar nav.sectionTabs button[data-lit] {
+    color: #086df3;
+  }
+  .sectionTabs .tabGlyph, .bar nav.sectionTabs .tabGlyph svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+  }
+  .sectionTabs .tabGlyph {
+    pointer-events: none;
+    transition: transform 290ms cubic-bezier(.22, 1.6, .39, 1);
+  }
+  .sectionTabs[data-held] [data-lit] .tabGlyph {
+    transform: scale(1.14);
+  }
+  .sectionTabs .sheetBadge {
+    position: absolute;
+    top: 3px;
+    left: calc(50% + 6px);
+    padding: 0 4px;
+    font: 700 10px/16px -apple-system, system-ui, sans-serif;
+    min-width: 16px;
+    box-shadow: 0 0 0 1.5px #fff;
+    pointer-events: none;
+  }
+  @media (orientation: landscape) and (max-height: 540px) {
+    :root {
+      --dock-height: 54px;
+      --dock-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sectionTabs *, .sectionTabs .tabLens::before {
+      transition: none !important;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .bar nav.sectionTabs {
+      background: white;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .sectionTabs button[aria-current] {
+      outline: 2px solid Highlight;
+    }
+  }
+}
